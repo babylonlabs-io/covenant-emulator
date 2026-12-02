@@ -69,6 +69,11 @@ linters:
       - linters:
           - forbidigo
         path-except: _test\.go
+      # revive >= v1.13 flags the existing log and metrics package names.
+      - linters:
+          - revive
+        text: "avoid package names that conflict with Go standard library package names"
+        path: '(^|/)(log|observability/metrics)/'
     paths:
       - e2etest
       - third_party$

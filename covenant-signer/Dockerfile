@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS builder
+FROM golang:1.26.11-alpine AS builder
 
 # Use muslc for static libs
 ARG BUILD_TAGS="muslc"
@@ -29,11 +29,12 @@ RUN BUILD_TAGS=$BUILD_TAGS \
     make build
 
 # FINAL IMAGE
-FROM alpine:3.16 AS run
+FROM alpine:3.24 AS run
 
 RUN addgroup --gid 1138 -S covenant-signer && adduser --uid 1138 -S covenant-signer -G covenant-signer
 
-RUN apk add bash curl jq
+# Upgrade base packages: the alpine tag lags security fixes (e.g. openssl).
+RUN apk upgrade --no-cache && apk add --no-cache bash curl jq
 
 COPY --from=builder /go/src/github.com/babylonlabs-io/covenant-emulator/covenant-signer/build/covenant-signer /bin/covenant-signer
 

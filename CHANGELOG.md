@@ -37,6 +37,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## Unreleased
 
+### Bug Fixes
+
+* [#TBD](https://github.com/babylonlabs-io/covenant-emulator/pull/TBD) fix: patch CVEs in covenant images (Go 1.26.11, dependency bumps incl. babylon `v4.2.0`, cometbft `v0.38.21`, go-ethereum `v1.17.0`, lnd `v0.17.0-beta`, and x/crypto `v0.59.0`, which moves GO-2026-5932 to the deprecated x/crypto/openpgp module that cosmos-sdk still imports (no fix); covd image moves from Debian bookworm to a static muslc build on alpine 3.24; covenant-signer runtime moves from alpine 3.16 (end of life) to 3.24; e2e tools babylond `v4.8.0`)
+
 ## v0.16.1
 
 ### Improvements

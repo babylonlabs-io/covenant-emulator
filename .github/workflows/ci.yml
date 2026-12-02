@@ -12,8 +12,8 @@ jobs:
   lint_test:
     uses: babylonlabs-io/.github/.github/workflows/reusable_go_lint_test.yml@0adff9d36a387ebfc921621f2e6b357230f8c08e # v0.18.0 and up
     with:
-      go-version: '1.25'
-      go-lint-version: 'v2.4.0'
+      go-version: '1.26'
+      go-lint-version: 'v2.9.0'
       run-unit-tests: true
       run-integration-tests: true
       run-lint: true
@@ -44,7 +44,7 @@ jobs:
       - name: Install Go
         uses: actions/setup-go@v4
         with:
-          go-version: '^1.25.x'
+          go-version: '^1.26.x'
           check-latest: true
           cache: false
       - name: Install Gosec
