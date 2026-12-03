@@ -30,7 +30,7 @@ To successfully complete this guide, you will need:
 ## 2. Boot Order and Signer Dependency
 
 The Covenant Emulator requires the Covenant Signer to be running and
-unlocked before it can start. This is a critical dependency that is enforced 
+unlocked before it can start. This is a critical dependency that is enforced
 through a health check during the emulator's startup process.
 
 ### Required Boot Sequence
@@ -42,7 +42,7 @@ through a health check during the emulator's startup process.
 
 ### Health Check Behavior
 
-The emulator performs an automatic health check during startup by attempting 
+The emulator performs an automatic health check during startup by attempting
 to fetch the signer's public key. If this check fails, the emulator will:
 - Log an error message indicating the signer is not accessible
 - Provide guidance to ensure the signer is running and unlocked
@@ -58,7 +58,7 @@ If the emulator fails to start with a signer-related error:
 
 ## 3. Install covenant emulator binary
 
-If you haven't already, download [Golang 1.23](https://go.dev/dl).
+If you haven't already, download [Golang 1.26.11 or later](https://go.dev/dl).
 
 Once installed, run:
 
@@ -171,10 +171,10 @@ Below are brief explanations of the configuration entries:
 - `Key` - Name of the key in the keyring used for transaction signing
 - `KeyringBackend` - Storage backend for the keyring (os, file, kwallet, pass, test, memory)
 
-> **IMPORTANT LIMITATION**: The covenant emulator only supports the `test` 
+> **IMPORTANT LIMITATION**: The covenant emulator only supports the `test`
 keyring backend. This limitation exists because the emulator requires automated
 signing capabilities and the test backend is the only one that supports this
-feature without manual passphrase entry. Other keyring backends 
+feature without manual passphrase entry. Other keyring backends
 (os, file, kwallet, pass, memory) will not work and will
 cause the emulator to fail at startup.
 
@@ -264,10 +264,10 @@ options can also be set in the configuration file.
 
 ### 6.1. Readiness Check Endpoint
 
-The covenant emulator provides a health check endpoint at `/health` that can be used 
+The covenant emulator provides a health check endpoint at `/health` that can be used
 by monitoring systems, to determine if the service is ready to handle requests.
 
-The endpoint can be accessed through the same address as the Prometheus metrics endpoint, 
+The endpoint can be accessed through the same address as the Prometheus metrics endpoint,
 which is configured in `covd.conf`:
 
 ```
